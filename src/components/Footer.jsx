@@ -1,12 +1,58 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from './Button';
 import { Link } from 'react-router-dom';
 import '../css/Footer.css';
 
 function Footer() {
+    /* Stores the email entered by the visitor */
+    const [email, setEmail] = useState('');
+
+    /* Stores subscription success and error messages */
+    const [message, setMessage] = useState('');
+
+    /* Tracks whether the subscription is being processed */
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    /* Submits the newsletter subscription */
+    const handleSubscribe = async (event) => {
+       event.preventDefault();
+
+       try {
+          setIsSubmitting(true);
+          setMessage('');
+
+          /* Sends the email address to the backend */
+          const response = await fetch('/api/newsletter/subscribe', {
+             method: 'POST',
+             headers: {
+                'Content-Type': 'application/json'
+             },
+             body: JSON.stringify({ email })
+          });
+
+          const data = await response.json();
+
+          /* Displays an error if subscription fails */
+          if (!response.ok) {
+             throw new Error(data.message || 'Subscription failed.');
+          }
+
+          /* Displays success and clears the email field */
+          setMessage(data.message);
+          setEmail('');
+
+       } catch (error) {
+          /* Displays subscription errors */
+          setMessage(error.message);
+
+       } finally {
+          setIsSubmitting(false);
+       }
+    };
+
 	return (
 		<div className='footer-container'>
-			<section className='footer-subscription'>
+		<section className='footer-subscription'>
 			<p className='footer-subscription-heading'>
 				Join our newsletter for fresh recipes, tasty inspiration, 
 				and new meal ideas delivered straight to your inbox.
@@ -15,19 +61,45 @@ function Footer() {
 				You can unsubscribe at any time.
 			</p>
 			<div className='input-areas'>
-				<form>
-					<input type='email' name='email' placeholder='Your Email'
-					className='footer-input'/>
-					<Button buttonStyle='btn--outline'>Subscribe</Button>
-				</form>
-			</div>
-			</section>
-			  <div className='footer-links'>
+    		   <form onSubmit={handleSubscribe}>
+
+                  {/* Email address input */}
+                  <input
+                     type='email'
+                     name='email'
+                     placeholder='Your Email'
+                     className='footer-input'
+                     value={email}
+                     onChange={(event) => setEmail(event.target.value)}
+                     required
+                  />
+
+                  {/* Newsletter subscription button */}
+                  <Button
+                     buttonStyle='btn--outline'
+                     type='submit'
+                     disabled={isSubmitting}
+                  >
+                     {isSubmitting ? 'Please wait...' : 'Subscribe'}
+                  </Button>
+
+               </form>
+
+               {/* Displays subscription success or error messages */}
+               {message && (
+                  <p role='alert' aria-live='polite'>
+                     {message}
+                  </p>
+               )}
+		    </div>
+        </section>
+
+		  <div className='footer-links'>
 	        <div className='footer-link-wrapper'>
 	          <div className='footer-link-items'>
 	            <h2>About Us</h2>
-	            <Link to='/'>Contact</Link>
-	            <Link to='/'>FAQs</Link>
+	            <Link to='../Contact'>Contact</Link>
+	            <Link to='../FAQ'>FAQs</Link>
 	          </div>
 	          <div className='footer-link-items'>
 	            <h2>Product</h2> 

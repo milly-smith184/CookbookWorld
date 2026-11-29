@@ -23,16 +23,29 @@ export const Button = ({
 	/* Uses the selected size or the default size. */
 	const checkButtonSize = SIZES.includes(buttonSize) ? buttonSize : SIZES[0];
 
-	return (
-		/* Takes the user to the specified page. */
-		<Link to={to} className='btn-mobile'>
-			<button 
-				className={`btn ${checkButtonStyle} ${checkButtonSize}`}
-            	onClick={onClick}
-            	type={type}
-			>
-				{children}
-			</button>
-		</Link>
-	);
+	/* Displays a Link when a destination is provided. */
+    if (to) {
+       return (
+          <Link to={to} className='btn-mobile'>
+             <button
+                className={`btn ${checkButtonStyle} ${checkButtonSize}`}
+                onClick={onClick}
+                type={type || 'button'}
+             >
+                {children}
+             </button>
+         </Link>
+       );
+    }
+
+    /* Displays a regular button when no destination is provided. */
+    return (
+       <button
+          className={`btn ${checkButtonStyle} ${checkButtonSize}`}
+          onClick={onClick}
+          type={type || 'button'}
+       >
+          {children}
+       </button>
+    );
 };

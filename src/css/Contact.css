@@ -1,0 +1,122 @@
+/* Styles the overall Contact page */
+.contactPage {
+    min-height: 100vh;
+    padding: 65px 20px;
+    box-sizing: border-box;
+    background: #004466;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode',
+        'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+/* Styles the Contact page heading */
+.contactHeader {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.contactHeader h1 {
+    font-size: 40px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.contactHeader p {
+    font-size: 18px;
+    color: #e0eaf0;
+}
+
+/* Controls the contact information container */
+.contactContainer {
+    display: flex;
+    justify-content: center;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Styles the main contact card */
+.contactInfo {
+    width: 100%;
+    padding: 45px;
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid #e6a23c;
+}
+
+.contactInfo h2 {
+    font-size: 29px;
+    color: #004466;
+    margin-bottom: 15px;
+}
+
+.contactInfo > p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 35px;
+}
+
+/* Styles each individual contact detail */
+.contactDetail {
+    padding: 22px 15px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background-color: #f0f5f7;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Adds a subtle hover effect to contact details */
+.contactDetail:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.contactDetail h3 {
+    font-size: 20px;
+    color: #004466;
+    margin-bottom: 10px;
+}
+
+.contactDetail p {
+    font-size: 17px;
+    color: #444;
+    margin: 0;
+}
+
+/* Adjusts the Contact page for smaller screens */
+@media (max-width: 600px) {
+    .contactPage {
+        padding: 45px 18px;
+    }
+
+    .contactHeader h1 {
+        font-size: 31px;
+    }
+
+    .contactHeader p {
+        font-size: 15px;
+    }
+
+    .contactInfo {
+        padding: 30px 20px;
+    }
+
+    .contactInfo h2 {
+        font-size: 24px;
+    }
+
+    .contactInfo > p {
+        font-size: 15px;
+    }
+
+    .contactDetail h3 {
+        font-size: 18px;
+    }
+
+    .contactDetail p {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+}

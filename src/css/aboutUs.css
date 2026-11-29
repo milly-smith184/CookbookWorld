@@ -1,0 +1,127 @@
+/* Main About Us layout */
+.aboutUsMain {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    box-sizing: border-box;
+}
+
+/* Food image container */
+.aboutUsImage {
+    flex: 0 0 38%;
+    max-width: 500px;
+}
+
+/* Food image styling */
+.aboutUsImage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* About Us text section */
+.aboutUsContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 19px;
+    line-height: 1.45;
+    text-align: justify;
+}
+
+/* Main heading */
+.aboutUsContent h1 {
+    font-size: 36px;
+    margin: 8px 0 10px;
+    text-align: center;
+}
+
+/* Section headings */
+.aboutUsContent h2 {
+    font-size: 27px;
+    margin: 10px 0 6px;
+}
+
+/* Paragraph styling */
+.aboutUsContent p {
+    margin: 5px 0 10px;
+}
+
+.aboutUsContent h1,
+.aboutUsContent h2 {
+    text-align: center;
+}
+/* Responsive layout for tablets and mobile */
+@media (max-width: 768px) {
+
+    /* Stacks image above the text */
+    .aboutUsMain {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        padding: 35px 20px;
+    }
+
+    /* Makes the image smaller and centered */
+    .aboutUsImage {
+        width: 65%;
+        max-width: 300px;
+        flex: none;
+    }
+
+    /* Keeps the portrait image proportional */
+    .aboutUsImage img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* Places all text underneath the image */
+    .aboutUsContent {
+        width: 100%;
+        font-size: 17px;
+        line-height: 1.45;
+        justify-content: flex-start;
+    }
+
+    .aboutUsContent h1 {
+        font-size: 29px;
+        margin: 5px 0 10px;
+    }
+
+    .aboutUsContent h2 {
+        font-size: 24px;
+        margin: 10px 0 5px;
+    }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 480px) {
+    .aboutUsMain {
+        padding: 25px 18px;
+    }
+
+    .aboutUsImage {
+        width: 75%;
+        max-width: 260px;
+    }
+
+    .aboutUsContent {
+        font-size: 15px;
+    }
+
+    .aboutUsContent h1 {
+        font-size: 25px;
+    }
+
+    .aboutUsContent h2 {
+        font-size: 21px;
+    }
+}

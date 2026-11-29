@@ -5,6 +5,7 @@ import session from "express-session";
 import db from "./config/db.js";
 import authRoutes from "./routes/auth.js";
 import favouritesRoutes from "./routes/favourites.js";
+import newsletterRoutes from "./routes/newsletter.js";
 
 dotenv.config();
 
@@ -29,6 +30,9 @@ app.use(session({
 
 /* Authentication routes */
 app.use("/api/auth", authRoutes);
+
+/* Registers the newsletter subscription routes */
+app.use("/api/newsletter", newsletterRoutes);
 
 /* Favourites routes */
 app.use("/api/favourites", favouritesRoutes);

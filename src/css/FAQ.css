@@ -1,0 +1,106 @@
+
+/* Styles the overall FAQ page */
+.faqPage {
+    min-height: 80vh;
+    padding: 50px 20px;
+    box-sizing: border-box;
+    background-color: #fff;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode',
+        'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+/* Styles the FAQ heading and introduction */
+.faqHeader {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.faqHeader h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.faqHeader p {
+    font-size: 17px;
+    color: #555;
+}
+
+/* Controls the width and spacing of the FAQ list */
+.faqContainer {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Styles each question and answer section */
+.faqItem {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Styles the clickable question button */
+.faqQuestion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 18px 20px;
+    border: none;
+    background-color: #f8f8f8;
+    color: #222;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Changes the question background when hovered */
+.faqQuestion:hover {
+    background-color: #eee;
+}
+
+/* Styles the plus and minus icons */
+.faqIcon {
+    margin-left: 15px;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+/* Styles the answer displayed when a question is opened */
+.faqAnswer {
+    padding: 15px 20px;
+    background-color: #fff;
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.faqAnswer p {
+    margin: 0;
+}
+
+/* Adjusts the FAQ page for smaller screens */
+@media (max-width: 600px) {
+    .faqPage {
+        padding: 35px 15px;
+    }
+
+    .faqHeader h1 {
+        font-size: 27px;
+    }
+
+    .faqHeader p {
+        font-size: 15px;
+    }
+
+    .faqQuestion {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .faqAnswer {
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+}

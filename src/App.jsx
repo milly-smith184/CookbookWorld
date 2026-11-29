@@ -15,6 +15,8 @@ import FindRecipes from './components/pages/FindRecipes';
 import SignIn from './components/pages/SignIn';
 import HowItWorks from './components/pages/HowItWorks';
 import Favourites from './components/pages/Favourites';
+import FAQ from './components/pages/FAQ';
+import Contact from './components/pages/Contact';
 import UserProfile from './components/pages/UserProfile';
 import ForgotPassword from './components/pages/ForgotPassword';
 import Footer from './components/Footer';
@@ -53,6 +55,12 @@ function AppContent() {
 
         {/* Route for the How It Works page */}
         <Route path='/HowItWorks' element={<HowItWorks />} />
+
+        {/* Route for the FAQ page */}
+        <Route path='/FAQ' element={<FAQ />} />
+
+        {/* Route for the Contact page */}
+        <Route path="/Contact" element={<Contact />} />
 
         {/* Route for the User Profile page */}
         <Route path='/UserProfile' element={<UserProfile />} />

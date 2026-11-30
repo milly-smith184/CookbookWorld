@@ -49,7 +49,7 @@ h1 {
   text-decoration: none;
 }
 
-/*element fixed */
+/* Positions and sizes the recipe image container */
 .cards__item__pic-wrap {
   position: relative;
   width: 100%;
@@ -64,7 +64,7 @@ h1 {
   animation-duration: 2s;
 }
 
-/*CSS for the Stewed beef label*/
+/* Displays the recipe category label over the image */
 .cards__item__pic-wrap::after {
   content: attr(data-category);
   position: absolute;
@@ -144,24 +144,28 @@ h1 {
   text-align: inherit;
 }
 
+/* Adjusts the content container width on larger screens */
 @media only screen and (min-width: 1200px) {
   .content__blog__container {
     width: 84%;
   }
 }
 
+/* Displays recipe cards side by side on larger screens */
 @media only screen and (min-width: 1024px) {
   .cards__items {
     display: flex;
   }
 }
 
+/* Adjusts the spacing between recipe cards on smaller screens */
 @media only screen and (max-width: 1024px) {
   .cards__items {
     margin-bottom: 2rem;
   }
 }
 
+/* Reduces the section padding on smaller screens */
 @media only screen and (max-width: 800px) {
   .cards{
     padding: 1rem;

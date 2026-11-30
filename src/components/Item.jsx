@@ -1,5 +1,6 @@
 import styles from "../css/item.module.css";
 
+/* Converts common decimal measurements into fractions for display. */
 function convertToFraction(amount) {
     const fractions = {
         0.125: "1/8",
@@ -16,6 +17,7 @@ function convertToFraction(amount) {
     return fractions[amount] || amount;
 }
 
+/* Displays a recipe ingredient with its amount, unit and name. */
 export default function Item({ item }) {
 	return (
 	    <div className={styles.itemContainer}>

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+/* Automatically scrolls to the top of the page whenever the route changes. */
 function ScrollToTop() {
     const { pathname } = useLocation();
 

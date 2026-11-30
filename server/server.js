@@ -37,7 +37,7 @@ app.use("/api/newsletter", newsletterRoutes);
 /* Favourites routes */
 app.use("/api/favourites", favouritesRoutes);
 
-/* Tests the MySQL database connection. */
+/* Creates a route to test the MySQL database connection and return the database name. */
 app.get("/api/test-db", async (req, res) => {
   try {
     const [rows] = await db.query("SELECT DATABASE() AS databaseName");
@@ -56,6 +56,7 @@ app.get("/api/test-db", async (req, res) => {
   }
 });
 
+/* Starts the server and makes it accessible on the specified port and network interface. */
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`CookbookWorld server running on http://localhost:${PORT}`);
 });

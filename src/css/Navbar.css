@@ -170,7 +170,8 @@
     background:  #b3b3b3;
     border-radius: 4px;
 }
-/* Turns the greeting red when hovered on desktop */
+
+/* Applies hover effects and hides mobile logout elements on desktop */
 @media screen and (min-width: 961px) {
     .nav-user-name:hover {
         color: #DD4121;
@@ -182,6 +183,7 @@
     }
 }
 
+/* Adjusts the navigation menu for mobile and tablet screen sizes */
 @media screen and (max-width: 960px) {
   .NavbarItems {
     position: relative; 

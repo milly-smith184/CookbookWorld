@@ -26,7 +26,7 @@ export default function Search({
 
   useEffect(() => {
     /* Checks whether the user has entered any search criteria */
-    if (!query.trim() && !ingredients.trim() && !diet) {
+    if (!query.trim() && !ingredients.trim() && !diet && !maxReadyTime) {
       setFoodData([]);
       setTotalResults(0);
       setError("");

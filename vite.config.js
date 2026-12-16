@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-/* Configures Vite for the CookbookWorld frontend. */
+/* Configures Vite and Vitest for the CookbookWorld frontend. */
 export default defineConfig({
   plugins: [react()],
 
@@ -16,5 +16,19 @@ export default defineConfig({
       },
     },
   },
+
+  /* Configures the frontend testing environment. */
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/setupTests.js',
+
+    /* Runs only the frontend React component tests. */
+    include: ['tests/**/*.test.jsx'],
+
+    /* Excludes the backend Jest test files. */
+    exclude: ['tests/**/*.test.js'],
+
+    css: true,
+  },
 });
-   

@@ -117,7 +117,8 @@ export default function FoodItem({ food, setFoodId }) {
         <button
            className={`${styles.heartButton} ${isSaved ? styles.savedHeart : ""}`}
            onClick={handleSave}
-           disabled={isSaving}
+           /* Disables the button while saving and after the recipe is saved */
+           disabled={isSaving || isSaved}
            aria-label={isSaved ? "Recipe saved" : "Save this recipe"}
         >
            <FaHeart />

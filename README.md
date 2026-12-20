@@ -10,7 +10,6 @@ The application integrates the Spoonacular API to retrieve external recipe and n
 - **Backend:** Node.js and Express.js
 - **Database:** MySQL
 - **External API:** Spoonacular API
-- **Hosting:** Amazon Web Services (AWS) – planned deployment using Amazon Linux
 - **Content Delivery Network:** Cloudflare – planned integration
 
 ## Main Features

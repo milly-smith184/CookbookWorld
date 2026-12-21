@@ -1,0 +1,15 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cookbookworld-api",
+	"main": "server/worker.js",
+	"compatibility_date": "2026-12-20",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SESSIONS",
+			"id": "e560ae1be4d1406cac8a469b6a4fb02d"
+		}
+	]
+}

@@ -13,6 +13,7 @@ export function AuthProvider({ children }) {
     /* Checks whether a user currently has an active session */
     const refreshUser = async () => {
         try {
+
             const response = await fetch('/api/auth/me', {
                 method: 'GET',
                 credentials: 'include'
@@ -42,10 +43,11 @@ export function AuthProvider({ children }) {
         }
     };
 
-    /* Checks the session when the application first loads */
-    useEffect(() => {
-        refreshUser();
-    }, []);
+   /* Checks the session when the application first loads */
+useEffect(() => {
+    console.log("AuthProvider mounted - checking session");
+    refreshUser();
+}, []);
 
     /* Logs out the current user and destroys their session */
     const logout = async () => {

@@ -12,8 +12,10 @@
     "test:frontend": "vitest run"
   },
   "dependencies": {
+    "@tidbcloud/serverless": "^0.3.0",
     "axios": "^1.13.4",
     "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.3.0",
@@ -40,11 +42,17 @@
     "jsdom": "^29.1.1",
     "supertest": "^7.3.2",
     "vite": "^7.2.4",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
   },
   "description": "CookbookWorld is a recipe discovery web application built with React, Node.js, Express and MySQL.",
   "main": "eslint.config.js",
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261216.1": true,
+    "bcrypt@6.0.0": true
+  }
 }

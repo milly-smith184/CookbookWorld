@@ -1,9 +1,10 @@
-/* Imports the files needed for the authorization component */
+/* Imports the modules required by the authentication routes. */
 import express from "express";
-import bcrypt from "bcrypt";
 import crypto from "crypto";
-import db from "../config/db.js";
 
+/* Creates authentication routes using the supplied database and password handler. */
+function createAuthRouter({ db, bcrypt }) {
+  
 const router = express.Router();
 
 /* Registration */
@@ -699,4 +700,9 @@ router.post("/forgot-password/reset-password", async (req, res) => {
   }
 });
 
-export default router;
+    /* Returns the configured authentication router. */
+    return router;
+}
+
+/* Exports the authentication router factory. */
+export default createAuthRouter;

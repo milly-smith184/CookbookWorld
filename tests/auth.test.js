@@ -25,8 +25,18 @@ jest.unstable_mockModule("../server/config/db.js", () => ({
     }
 }));
 
-/* Imports the Express application after configuring the database mock. */
-const { default: app } = await import("../server/app.js");
+/* Imports the mocked database connection. */
+const { default: db } = await import("../server/config/db.js");
+
+/* Imports the Express application factory. */
+const { default: createApp } = await import("../server/app.js");
+
+/* Creates the Express application with the test dependencies. */
+const app = createApp({
+    db,
+    bcrypt,
+    sessionSecret: process.env.SESSION_SECRET
+});
 
 /* Groups the authentication tests together. */
 describe("Authentication Tests", () => {

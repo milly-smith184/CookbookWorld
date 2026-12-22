@@ -144,7 +144,7 @@ The application is deployed using Cloudflare services:
 
 A Cloudflare Pages API proxy forwards frontend API requests to the deployed backend Worker.
 
-### Running Automated Tests
+## Running Automated Tests
 
 To run the automated tests for CookbookWorld:
 

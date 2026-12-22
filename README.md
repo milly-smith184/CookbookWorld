@@ -153,9 +153,16 @@ To run the automated tests for CookbookWorld:
    ```bash
    npm install
    ```
-3. Run the test suite:
+3. Run the test suite using the following commands:
+
+- Backend tests:
    ```bash
    npm test
+   ```
+
+- Frontend tests: 
+   ```bash
+   npm run test:frontend
    ```
 
 Jest runs the automated tests, while Supertest sends requests to the backend routes to check their responses.

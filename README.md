@@ -144,6 +144,22 @@ The application is deployed using Cloudflare services:
 
 A Cloudflare Pages API proxy forwards frontend API requests to the deployed backend Worker.
 
+### Running Automated Tests
+
+To run the automated tests for CookbookWorld:
+
+1. Open the project folder in Terminal.
+2. Install the project dependencies if they have not already been installed:
+   ```bash
+   npm install
+   ```
+3. Run the test suite:
+   ```bash
+   npm test
+   ```
+
+Jest runs the automated tests, while Supertest sends requests to the backend routes to check their responses.
+
 ## Academic Project
 
 CookbookWorld is developed as an academic web application project.
